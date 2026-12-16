@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1e293b" />
+  <title>Bouncy Ball Tales</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="pill" id="hud-hearts" title="Lives">❤️❤️❤️</div>
+        <div class="pill" id="hud-orbs" title="Orbs Collected">🟡 0/0</div>
+        <div class="pill form-badge" id="hud-form" title="Current Ball Form">🔴 Rubber</div>
+      </div>
+      <div class="hud-center">
+        <div class="pill level-title" id="hud-level">1. Misty Morning</div>
+      </div>
+      <div class="hud-right">
+        <button class="icon-btn" id="btn-sound" aria-label="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-restart" aria-label="Restart Level">🔄</button>
+        <button class="icon-btn" id="btn-pause" aria-label="Pause">⏸️</button>
+      </div>
+    </div>
+
+    <!-- On-Screen Mobile Touch Controls -->
+    <div id="touch-controls" class="hidden">
+      <div class="touch-left">
+        <button class="touch-btn" id="btn-left" aria-label="Move Left">◀</button>
+        <button class="touch-btn" id="btn-right" aria-label="Move Right">▶</button>
+      </div>
+      <div class="touch-right">
+        <button class="touch-btn jump-btn" id="btn-jump" aria-label="Jump / Action">▲</button>
+      </div>
+    </div>
+
+    <!-- Title / Level Select / Pause / Win Overlays -->
+    <div id="overlay" class="overlay">
+      <div class="card" id="menu-card">
+        <div class="logo-ball"></div>
+        <h1>Bouncy Ball Tales</h1>
+        <p class="subtitle">Roll, bounce, transform &amp; stop the Hypno-Cubes!</p>
+        <div id="level-select" class="level-grid"></div>
+        <div class="controls-hint">
+          <span>📱 Touch: On-screen buttons</span>
+          <span>⌨️ Keyboard: Arrows/WASD + Space</span>
+        </div>
+      </div>
+
+      <div class="card hidden" id="pause-card">
+        <h2>Game Paused</h2>
+        <div class="btn-stack">
+          <button class="primary-btn" id="btn-resume">Resume</button>
+          <button class="secondary-btn" id="btn-pause-restart">Restart Level</button>
+          <button class="secondary-btn" id="btn-to-menu">Level Select</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="win-card">
+        <h2 id="win-title">Level Complete!</h2>
+        <p id="win-stats"></p>
+        <div class="btn-stack">
+          <button class="primary-btn" id="btn-next-level">Next Level ▶</button>
+          <button class="secondary-btn" id="btn-win-replay">Replay</button>
+          <button class="secondary-btn" id="btn-win-menu">Level Select</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="gameover-card">
+        <h2>Oh no! Popped!</h2>
+        <p>The Hypno-Cubes got you. Try again from the start of the level!</p>
+        <div class="btn-stack">
+          <button class="primary-btn" id="btn-retry">Try Again</button>
+          <button class="secondary-btn" id="btn-go-menu">Level Select</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
