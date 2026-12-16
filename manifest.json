@@ -1,0 +1,9 @@
+{
+  "name": "Bouncy Ball Tales",
+  "short_name": "BouncyTales",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#1e293b"
+}
